@@ -10,10 +10,10 @@ import {
 
 const router = express.Router();
 
-router.post('/', createUser);
-router.get('/', getUsers);
-router.get('/:id', getUserById);
-router.put('/:id', updateUser);
-router.delete('/:id', deleteUser);
+router.post('/POST', createUser);
+router.get('/GET', getUsers);
+router.get('/GET/:id', getUserById);
+router.put('/PUT/:id', updateUser);
+router.delete('/DELETE/:id', deleteUser);
 
 export default router;

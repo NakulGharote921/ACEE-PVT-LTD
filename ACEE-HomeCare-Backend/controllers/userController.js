@@ -1,16 +1,24 @@
 import User from '../models/User.js';
+import bcrypt from 'bcrypt';
 
 // CREATE USER
 export const createUser = async (req, res) => {
+   
     try {
-        const { full_name, email, mobile } = req.body;
-
+        const { full_name,email, mobile , password } = req.body;
+            console.log(full_name ,  email, mobile , password );
+             const hashedPassword = await bcrypt.hash(password, 10);
+            
         const user = await User.create({
             full_name,
             email,
-            mobile
+            last_login_at: Date.now(),
+            mobile,
+            email_verified_at: Date.now(),
+            mobile_verified_at: Date.now(),
+            password_hash: hashedPassword, // Set password_hash to the hashed password
+            account_status: 'active'
         });
-
         res.status(201).json({
             message: 'User Created Successfully',
             data: user
